@@ -24,13 +24,12 @@ export default function SmoothScroll() {
     if (reduced.matches || coarse.matches) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
-      // gentle exponential ease-out — settles without feeling floaty
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      // follows the wheel closely, with just enough glide to feel smooth
+      lerp: 0.14,
       smoothWheel: true,
       // leave touch scrolling to the platform
       syncTouch: false,
-      anchors: { offset: 0 },
+      anchors: { offset: 0, duration: 1 },
     });
 
     instance = lenis;

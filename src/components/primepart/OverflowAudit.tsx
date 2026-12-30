@@ -30,6 +30,14 @@ export default function OverflowAudit() {
         const overhang = Math.max(rect.right - limit, -rect.left);
         if (overhang <= 1) return;
 
+        // clipped on purpose (carousels, pinned scenes) or inside a fixed
+        // layer (custom cursor): cannot widen the page
+        for (let up = node.parentElement; up && up !== document.body; up = up.parentElement) {
+          const style = getComputedStyle(up);
+          if (style.overflowX !== "visible" || style.position === "fixed") return;
+        }
+        if (getComputedStyle(node).position === "fixed") return;
+
         const tag = node.tagName.toLowerCase();
         const id = node.id ? `#${node.id}` : "";
         const cls = node.className

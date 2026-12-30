@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { navItems } from "./hero-data";
 import {
   ArrowRightIcon,
@@ -11,13 +13,18 @@ import {
 
 export default function HeroNavbar() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("Home");
+  const [clicked, setActive] = useState("Home");
+  const pathname = usePathname();
+  // Off the home page the route decides; on it, the last section clicked.
+  const active =
+    navItems.find((item) => item.href === pathname)?.label ??
+    (clicked === "About" ? "Home" : clicked);
 
   return (
     <header className="relative z-30 w-full">
       <div className="mx-auto flex w-full max-w-[1440px] items-center gap-4 px-5 py-4 sm:px-6 lg:py-[clamp(0.75rem,2.2vh,1.5rem)] xl:gap-8 xl:px-10">
         {/* Logo */}
-        <a href="#home" className="flex shrink-0 items-center gap-2.5">
+        <Link href="/#home" className="flex shrink-0 items-center gap-2.5">
           <span className="relative flex h-9 w-9 items-center justify-center">
             <span className="absolute inset-0 rotate-45 rounded-[10px] bg-gradient-to-br from-[#FFC72C] via-[#F7B500] to-[#8a5a00]" />
             <span className="absolute inset-[5px] rotate-45 rounded-[6px] bg-[#0B1118]/85" />
@@ -31,7 +38,7 @@ export default function HeroNavbar() {
               Quality at your doorstep
             </span>
           </span>
-        </a>
+        </Link>
 
         {/* Desktop nav */}
         <nav className="hidden flex-1 items-center justify-center lg:flex">
@@ -40,7 +47,7 @@ export default function HeroNavbar() {
               const isActive = active === item.label;
               return (
                 <li key={item.label}>
-                  <a
+                  <Link
                     href={item.href}
                     onClick={() => setActive(item.label)}
                     aria-current={isActive ? "page" : undefined}
@@ -59,7 +66,7 @@ export default function HeroNavbar() {
                         isActive ? "opacity-100" : "opacity-0"
                       }`}
                     />
-                  </a>
+                  </Link>
                 </li>
               );
             })}
@@ -90,13 +97,13 @@ export default function HeroNavbar() {
             </button>
           </form>
 
-          <a
-            href="#quote"
+          <Link
+            href="/#quick-enquiry"
             className="hidden items-center gap-2 rounded-full bg-gradient-to-b from-[#FFC72C] to-[#F0A500] px-5 py-2.5 text-sm font-semibold text-[#15100A] shadow-[0_8px_24px_-8px_rgba(247,181,0,0.8)] transition-transform hover:-translate-y-0.5 sm:flex"
           >
             Request a Quote
             <ArrowRightIcon className="h-4 w-4" strokeWidth={2} />
-          </a>
+          </Link>
 
           <button
             type="button"
@@ -117,7 +124,7 @@ export default function HeroNavbar() {
             <ul className="grid gap-1">
               {navItems.map((item) => (
                 <li key={item.label}>
-                  <a
+                  <Link
                     href={item.href}
                     onClick={() => {
                       setActive(item.label);
@@ -130,17 +137,17 @@ export default function HeroNavbar() {
                     }`}
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
-            <a
-              href="#quote"
+            <Link
+              href="/#quick-enquiry"
               className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#FFC72C] to-[#F0A500] px-5 py-3 text-sm font-semibold text-[#15100A] sm:hidden"
             >
               Request a Quote
               <ArrowRightIcon className="h-4 w-4" strokeWidth={2} />
-            </a>
+            </Link>
           </div>
         </div>
       ) : null}

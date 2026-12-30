@@ -5,12 +5,12 @@ export type NavItem = {
 };
 
 export const navItems: NavItem[] = [
-  { label: "Home", href: "#home" },
-  { label: "Products", href: "#products", hasDropdown: true },
-  { label: "Brands", href: "#brands" },
-  { label: "Industries", href: "#industries" },
-  { label: "About", href: "#about" },
-  { label: "Support", href: "#support" },
+  { label: "Home", href: "/#home" },
+  { label: "Products", href: "/#products", hasDropdown: true },
+  { label: "Brands", href: "/#brands" },
+  { label: "Industries", href: "/#industries" },
+  { label: "About", href: "/about" },
+  { label: "Support", href: "/#contact" },
 ];
 
 export type FeatureKey = "shield" | "truck" | "gear" | "layers";

@@ -1,5 +1,6 @@
 "use client";
 
+import Logo from "@/components/ui/Logo";
 import { useEffect, useRef, useState } from "react";
 import { getLenis } from "./SmoothScroll";
 
@@ -14,8 +15,8 @@ import { getLenis } from "./SmoothScroll";
  * floor on total display time so the sequence never flickers.
  */
 
-const MIN_DURATION = 1600;
-const EXIT_DURATION = 900;
+const MIN_DURATION = 500;
+const EXIT_DURATION = 650;
 const SESSION_KEY = "primepart:intro-seen";
 
 /** Stage captions, phrased around what the site actually serves. */
@@ -92,7 +93,7 @@ export default function SiteLoader() {
   // tear the overlay down anyway rather than trapping the page.
   useEffect(() => {
     if (!mounted) return;
-    const id = window.setTimeout(() => setProgress(100), 7000);
+    const id = window.setTimeout(() => setProgress(100), 2000);
     return () => window.clearTimeout(id);
   }, [mounted]);
 
@@ -113,10 +114,10 @@ export default function SiteLoader() {
         const ceiling = loaded && elapsed >= MIN_DURATION ? 100 : 92;
         if (current >= ceiling) return current;
         // ease out: quick at first, slower as it approaches the ceiling
-        const step = Math.max(0.8, (ceiling - current) * 0.09);
+        const step = Math.max(4, (ceiling - current) * 0.16);
         return Math.min(ceiling, current + step);
       });
-    }, 70);
+    }, 40);
 
     return () => {
       window.clearInterval(id);
@@ -241,20 +242,11 @@ export default function SiteLoader() {
           </svg>
 
           {/* PrimePart mark at the hub */}
-          <span className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center">
-            <span className="absolute inset-0 rotate-45 rounded-[11px] bg-gradient-to-br from-[#FFC72C] via-[#F7B500] to-[#8a5a00]" />
-            <span className="absolute inset-[5px] rotate-45 rounded-[7px] bg-[#070B10]" />
-            <span className="absolute inset-[9px] rotate-45 rounded-[5px] bg-gradient-to-br from-[#FFD36A] to-[#F7B500]" />
-          </span>
+          <Logo variant="mark" className="absolute left-1/2 top-1/2 h-auto w-[26px] -translate-x-1/2 -translate-y-1/2" />
         </div>
 
         {/* Wordmark */}
-        <p className="primepart-wordmark-in mt-7 text-[22px] font-extrabold tracking-tight text-white sm:text-[26px]">
-          Prime<span className="text-[#F7B500]">Part</span>
-        </p>
-        <p className="mt-1.5 text-[9px] font-medium uppercase tracking-[0.34em] text-white/35">
-          Quality at your doorstep
-        </p>
+        <Logo variant="tagline" className="primepart-wordmark-in mt-7 h-auto w-[210px] sm:w-[240px]" />
 
         {/* Caliper scale */}
         <div className="mt-9 w-full max-w-[340px] sm:max-w-[400px]">

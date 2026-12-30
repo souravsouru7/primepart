@@ -102,7 +102,7 @@ export default function HeroSection() {
                 />
               </a>
               <a
-                href="#quote"
+                href="#quick-enquiry"
                 className="group flex items-center justify-center gap-3 rounded-xl border border-white/20 bg-white/[0.04] px-6 py-3.5 text-[15px] font-semibold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F7B500]/60 hover:bg-[#F7B500]/[0.08] hover:text-[#FFC72C] xl:px-7 xl:py-4 xl:text-base"
               >
                 <DocumentIcon className="h-5 w-5 transition-transform duration-300 group-hover:-rotate-6" />
