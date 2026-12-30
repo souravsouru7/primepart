@@ -84,7 +84,7 @@ export default function FlythroughHero() {
     <section
       ref={sectionRef}
       aria-label="About PrimePart"
-      className="relative h-[360svh] bg-[#060A0F] text-white lg:h-[480svh]"
+      className="relative h-[320svh] bg-[#060A0F] text-white lg:h-[370svh]"
     >
       <div className="sticky top-0 h-[100svh] min-h-[540px] w-full overflow-hidden">
         {scenes.map((scene, index) => (
@@ -179,7 +179,7 @@ function FlyingScene({
   const frameScale = useTransform(
     camera,
     keys,
-    [first ? 1 : 0.72, 1, last ? 1 : 1.05, last ? 1 : 4.6],
+    [first ? 1 : 1.18, 1, last ? 1 : 1.05, last ? 1 : 4.6],
   );
   const backdropScale = useTransform(
     camera,
@@ -189,7 +189,7 @@ function FlyingScene({
   const textScale = useTransform(
     camera,
     keys,
-    [first ? 1 : 0.55, 1, last ? 1 : 1.03, last ? 1 : 5],
+    [first ? 1 : 0.7, 1, last ? 1 : 1.03, last ? 1 : 2.4],
   );
   const textOpacity = useTransform(
     camera,
@@ -209,7 +209,7 @@ function FlyingScene({
       />
       <motion.div
         style={{ scale: textScale, opacity: textOpacity }}
-        className="absolute inset-0"
+        className="absolute inset-0 will-change-transform"
       >
         <SceneText scene={scene} first={first} />
       </motion.div>
@@ -246,8 +246,8 @@ function SceneArt({
       </motion.div>
       <motion.div
         style={{ scale: frameScale, x: "-50%", y: "-50%" }}
-        // The spread shadow fills everything outside the square frame.
-        className="absolute left-1/2 top-1/2 h-[max(100vw,100svh)] w-[max(100vw,100svh)] will-change-transform shadow-[0_0_0_100vmax_#060A0F]"
+        // Always at least screen size, so nothing outside it needs filling.
+        className="absolute left-1/2 top-1/2 h-[max(100vw,100svh)] w-[max(100vw,100svh)] will-change-transform"
       >
         <Image
           src={scene.frame}
@@ -270,7 +270,7 @@ function SceneText({ scene, first }: { scene: Scene; first: boolean }) {
         <span className="block font-[family-name:var(--font-serif)] text-[clamp(1.1rem,1.7vw,1.9rem)] italic text-[#FFD98A]">
           {scene.kicker}{" "}
         </span>
-        <span className="mt-2 block font-[family-name:var(--font-wide)] text-[clamp(1.85rem,min(8.6vw,13svh),3.6rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.03em] text-[#F7B500] [text-shadow:0_4px_40px_rgba(0,0,0,0.65)] lg:text-[clamp(3.6rem,min(6.2vw,13svh),8rem)]">
+        <span className="mt-2 block font-[family-name:var(--font-wide)] text-[clamp(1.85rem,min(8.6vw,13svh),3.6rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.03em] text-[#F7B500] lg:text-[clamp(3.6rem,min(6.2vw,13svh),8rem)]">
           {scene.title.map((line) => (
             <span key={line} className="block">
               {line}{" "}
